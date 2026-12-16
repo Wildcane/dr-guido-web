@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --surface-muted: #f4f6f9;
+  --surface-clinical: #dce9fa;
+  --accent-primary: #1d4ed8;
+  --accent-hover: #1e40af;
+  --text-secondary: #475569;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, Cambria, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0.05;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroKenBurnsSlow {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-hero-fade-up {
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroPhotoSettle {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes navFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroTitleRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-photo-settle {
+  animation: heroPhotoSettle 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+.animate-nav-fade-down {
+  animation: navFadeDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+}
+
+.animate-hero-title-rise {
+  animation: heroTitleRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-ken-burns-slow {
+  animation: heroKenBurnsSlow 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  14% {
+    transform: scale(1.08);
+    filter: brightness(1.22);
+  }
+  28% {
+    transform: scale(1.02);
+    filter: brightness(1.05);
+  }
+  42% {
+    transform: scale(1.06);
+    filter: brightness(1.18);
+  }
+  70% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.6s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+@keyframes cardiacPulse {
+  0%,
+  60%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.075);
+  }
+  24% {
+    transform: scale(1.01);
+  }
+  36% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes cardiacWave {
+  0% {
+    transform: scale(0.86);
+    opacity: 0;
+  }
+  14% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  65% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes thoracicBreath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+.animate-cardiac-pulse {
+  animation: cardiacPulse 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cardiac-wave {
+  animation: cardiacWave 2.2s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-thoracic-breath {
+  animation: thoracicBreath 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Smooth GPU Fade-Up scroll reveal (opacity 0 -> 1, y: 24px -> 0, 0.6s ease-out) */
+.reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Left-to-right expanding accent line on scroll */
+.accent-line-pending {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accent-line-in {
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Masked number/indicator vertical slide on scroll (always opacity 100%) */
+.mask-number-pending {
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mask-number-in {
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
