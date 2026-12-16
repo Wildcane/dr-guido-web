@@ -222,6 +222,7 @@ export function AboutSection() {
                     src={DOCTOR_DATA.images.biography}
                     alt="Video de presentación del Dr. Juan Pablo Guido"
                     fill
+                    loading="lazy"
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   />

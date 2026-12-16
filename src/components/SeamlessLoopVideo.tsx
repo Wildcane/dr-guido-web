@@ -1,25 +1,30 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 interface SeamlessLoopVideoProps {
   src: string;
+  poster: string;
   crossfadeLeadSeconds?: number;
   className?: string;
 }
 
 /**
- * Dual-video crossfade looper for completely seamless infinite playback
- * without any visual jump cut between the end and start of a short clip.
+ * Dual-video crossfade looper with an instant priority poster backdrop
+ * and deferred second-video preloading (only after videoA starts playing)
+ * to eliminate initial blank frames and double bandwidth downloads.
  */
 export function SeamlessLoopVideo({
   src,
+  poster,
   crossfadeLeadSeconds = 1.5,
   className = "",
 }: SeamlessLoopVideoProps) {
   const videoARef = useRef<HTMLVideoElement | null>(null);
   const videoBRef = useRef<HTMLVideoElement | null>(null);
   const [activeSlot, setActiveSlot] = useState<0 | 1>(0);
+  const [videoAPlaying, setVideoAPlaying] = useState(false);
   const switchingRef = useRef(false);
   const cleanupTimerRef = useRef<number | null>(null);
 
@@ -78,26 +83,41 @@ export function SeamlessLoopVideo({
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
     >
+      {/* Instant Priority Poster Frame — Zero Blank Screen at Millisecond 0 */}
+      <Image
+        src={poster}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="z-0 object-cover object-center"
+      />
+
+      {/* Primary Video (Immediate Streaming) */}
       <video
         ref={videoARef}
         src={src}
+        poster={poster}
         muted
         playsInline
         preload="auto"
+        onPlaying={() => setVideoAPlaying(true)}
         onTimeUpdate={() => handleTimeUpdate(0)}
         className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
-          activeSlot === 0 ? "z-[1] opacity-100" : "z-0 opacity-0"
+          activeSlot === 0 ? "z-[2] opacity-100" : "z-[1] opacity-0"
         }`}
       />
+
+      {/* Secondary Crossfade Video (Preloads Only After videoA Starts Playing) */}
       <video
         ref={videoBRef}
         src={src}
         muted
         playsInline
-        preload="auto"
+        preload={videoAPlaying ? "auto" : "none"}
         onTimeUpdate={() => handleTimeUpdate(1)}
         className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
-          activeSlot === 1 ? "z-[1] opacity-100" : "z-0 opacity-0"
+          activeSlot === 1 ? "z-[2] opacity-100" : "z-[1] opacity-0"
         }`}
       />
     </div>

@@ -31,8 +31,11 @@ export function HeroSection() {
       id="inicio"
       className="relative isolate h-screen min-h-[700px] w-full overflow-hidden bg-slate-950 font-[family-name:var(--font-jakarta)] text-white"
     >
-      {/* Seamless Infinite Crossfade Background Video (/hero-glucose.mp4) */}
-      <SeamlessLoopVideo src="/hero-glucose.mp4" />
+      {/* Seamless Infinite Crossfade Background Video with Instant Poster Frame */}
+      <SeamlessLoopVideo
+        src="/hero-glucose.mp4"
+        poster="/images/hero-glucose-poster.jpg"
+      />
 
       {/* Subtle Lateral Gradient Only for Crisp Text Contrast Without Dulling the Center */}
       <div

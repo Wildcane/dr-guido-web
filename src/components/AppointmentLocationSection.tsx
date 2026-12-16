@@ -294,6 +294,7 @@ export function AppointmentLocationSection({
                   src={DOCTOR_DATA.images.clinic}
                   alt="Fachada de referencia de Centro Médico Mendell en Managua, Nicaragua"
                   fill
+                  loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 48vw"
                   className="object-cover object-center"
                 />

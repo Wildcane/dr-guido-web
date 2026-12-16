@@ -121,6 +121,7 @@ export function GuidesSection({ onSelectService }: GuidesSectionProps) {
                   src={guide.image}
                   alt={guide.title}
                   fill
+                  loading="lazy"
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                 />

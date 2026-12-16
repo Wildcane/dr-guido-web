@@ -132,6 +132,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                       src={service.image}
                       alt={service.title}
                       fill
+                      loading="lazy"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
                       className={`transition-transform duration-500 ease-out ${
                         isActive ? "scale-105" : "group-hover:scale-105"
