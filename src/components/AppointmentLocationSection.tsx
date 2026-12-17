@@ -16,10 +16,10 @@ import { buildWhatsAppUrl, DOCTOR_DATA } from "@/config/doctorData";
 import { MEDICAL_SERVICES } from "@/data/services";
 import {
   AccentLineReveal,
-  HeadlineReveal,
   MaskedNumberReveal,
   MotionReveal,
 } from "@/components/MotionReveal";
+import { TextAssemble } from "@/components/TextAssemble";
 
 interface AppointmentLocationSectionProps {
   selectedServiceId: string;
@@ -72,23 +72,31 @@ export function AppointmentLocationSection({
       <div className="mx-auto w-full max-w-[1560px] px-6 sm:px-10 lg:px-14">
         {/* Section Heading */}
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0F52BA]">
+          <TextAssemble
+            as="p"
+            variant="slide"
+            className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0F52BA]"
+          >
             CITAS Y UBICACIÓN
-          </p>
+          </TextAssemble>
           <div className="mt-2.5">
             <AccentLineReveal className="h-[3px] w-14 bg-[#0F52BA]" />
           </div>
-          <HeadlineReveal className="mt-3">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#0B192C] sm:text-4xl">
-              Agenda tu consulta médica
-            </h2>
-          </HeadlineReveal>
-          <MotionReveal delay={0.08}>
-            <p className="mt-3 text-base leading-relaxed text-[#475569]">
-              Completa tu solicitud en línea o comunícate directamente por
-              WhatsApp para coordinar tu horario en {DOCTOR_DATA.clinic.name}.
-            </p>
-          </MotionReveal>
+          <TextAssemble
+            as="h2"
+            variant="headline"
+            text="Agenda tu consulta médica"
+            className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight text-[#0B192C] sm:text-4xl"
+          />
+          <TextAssemble
+            as="p"
+            variant="subtext"
+            delayMs={100}
+            className="mt-3 text-base leading-relaxed text-[#475569]"
+          >
+            Completa tu solicitud en línea o comunícate directamente por
+            WhatsApp para coordinar tu horario en {DOCTOR_DATA.clinic.name}.
+          </TextAssemble>
         </div>
 
         {/* 2-Column Layout: Elevated Appointment Form + Clinic Info & Map */}

@@ -7,9 +7,8 @@ export const CLINICAL_EASE: [number, number, number, number] = [
 ];
 
 /**
- * Reliable scroll-reveal hook combining IntersectionObserver (threshold: 0.15)
- * with a passive scroll-position fallback so elements genuinely fade-up as the
- * user scrolls down and can never remain stuck invisible.
+ * Lightweight scroll-reveal hook using IntersectionObserver (once: true)
+ * with zero per-instance scroll listeners.
  */
 function useScrollReveal() {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -19,17 +18,12 @@ function useScrollReveal() {
     const element = ref.current;
     if (!element) return;
 
-    const checkPosition = () => {
-      const rect = element.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.92) {
-        setRevealed(true);
-        return true;
-      }
-      return false;
-    };
-
-    if (checkPosition()) {
-      return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const frame = requestAnimationFrame(() => setRevealed(true));
+      return () => cancelAnimationFrame(frame);
     }
 
     const observer = new IntersectionObserver(
@@ -38,27 +32,17 @@ function useScrollReveal() {
           if (entry.isIntersecting) {
             setRevealed(true);
             observer.disconnect();
-            window.removeEventListener("scroll", onScroll);
             break;
           }
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
     );
 
-    const onScroll = () => {
-      if (checkPosition()) {
-        observer.disconnect();
-        window.removeEventListener("scroll", onScroll);
-      }
-    };
-
     observer.observe(element);
-    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 

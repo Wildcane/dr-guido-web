@@ -1,23 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Info, X } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { buildWhatsAppUrl, DOCTOR_DATA } from "@/config/doctorData";
 import { MEDICAL_SERVICES, type MedicalService } from "@/data/services";
 import {
   AccentLineReveal,
-  CLINICAL_EASE,
-  HeadlineReveal,
   MotionReveal,
 } from "@/components/MotionReveal";
+import { TextAssemble } from "@/components/TextAssemble";
 import { MobileCarouselControls } from "@/components/MobileCarouselControls";
+import {
+  ServiceDetailModal,
+  type ServiceModalData,
+} from "@/components/ServiceDetailModal";
 
 interface ServicesSectionProps {
-  onSelectService: (serviceId: string) => void;
+  onSelectService?: (serviceId: string) => void;
 }
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
+  void onSelectService;
   const [activeService, setActiveService] = useState<MedicalService | null>(
     null
   );
@@ -55,25 +60,30 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
     });
   };
 
-  useEffect(() => {
-    if (!activeService) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setActiveService(null);
+  const activeModalData: ServiceModalData | null = activeService
+    ? {
+        title: activeService.title,
+        subtitle: activeService.subtitle,
+        description: activeService.detailedDescription,
+        image: activeService.image,
+        imageClassName: activeService.imageClassName,
+        metrics: [
+          { label: "Duración", value: activeService.duration },
+          { label: "Modalidad", value: activeService.modality },
+          { label: "Enfoque", value: activeService.focus },
+        ],
+        includesTitle: "¿Qué incluye la consulta?",
+        includes: activeService.includes,
+        whenTitle: "¿Cuándo acudir?",
+        whenToAttend: activeService.whenToAttend,
+        clinicalNote: activeService.clinicalNote,
+        footerEyebrow: DOCTOR_DATA.clinic.name,
+        footerTitle: activeService.footerTitle,
+        actionHref: buildWhatsAppUrl(activeService.whatsappMessage),
+        actionLabel: "Agendar",
+        actionIcon: "arrow-right",
       }
-    };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [activeService]);
-
-  const handleScheduleFromModal = (serviceId: string) => {
-    setActiveService(null);
-    onSelectService(serviceId);
-  };
+    : null;
 
   return (
     <section
@@ -82,23 +92,31 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
     >
       <div className="mx-auto w-full max-w-[1560px] px-6 sm:px-10 lg:px-14">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">
+          <TextAssemble
+            as="p"
+            variant="slide"
+            className="text-xs font-bold uppercase tracking-[0.2em] text-[#1D4ED8]"
+          >
             SERVICIOS ESPECIALIZADOS
-          </p>
+          </TextAssemble>
           <div className="mt-2.5 flex justify-center">
             <AccentLineReveal className="h-[3px] w-14 bg-[#1D4ED8]" />
           </div>
-          <HeadlineReveal className="mt-3">
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-extrabold uppercase leading-tight tracking-tight text-slate-950 sm:text-4xl">
-              SOLUCIONES CLÍNICAS PARA CADA ETAPA DE TU SALUD.
-            </h2>
-          </HeadlineReveal>
-          <MotionReveal delay={0.08}>
-            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-              Evaluación médica integral, control de enfermedades crónicas y
-              medicina preventiva.
-            </p>
-          </MotionReveal>
+          <TextAssemble
+            as="h2"
+            variant="headline"
+            text="SOLUCIONES CLÍNICAS PARA CADA ETAPA DE TU SALUD."
+            className="mt-3 font-[family-name:var(--font-heading)] text-3xl font-extrabold uppercase leading-tight tracking-tight text-slate-950 sm:text-4xl"
+          />
+          <TextAssemble
+            as="p"
+            variant="subtext"
+            delayMs={120}
+            className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg"
+          >
+            Evaluación médica integral, control de enfermedades crónicas y
+            medicina preventiva.
+          </TextAssemble>
         </div>
 
         {/* 5 Interactive Service Cards — Mobile Carousel / Desktop 5-Col Grid */}
@@ -183,136 +201,23 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
           theme="light"
           label="servicios médicos"
         />
+
+        <div className="mt-10 text-center">
+          <Link
+            href="/especialidades"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8] transition-colors hover:text-[#1E40AF]"
+          >
+            <span>Ver catálogo completo de especialidades clínicas</span>
+            <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+          </Link>
+        </div>
       </div>
 
-      {/* Service Detail Modal */}
-      <AnimatePresence>
-        {activeService && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setActiveService(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 p-4 backdrop-blur-xs sm:p-6"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="service-modal-title"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.98 }}
-              transition={{ duration: 0.28, ease: CLINICAL_EASE }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl"
-            >
-              {/* Modal Header */}
-              <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200/80 bg-white/95 px-6 py-5 backdrop-blur-sm">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F52BA]">
-                    SERVICIO CLÍNICO
-                  </p>
-                  <h3
-                    id="service-modal-title"
-                    className="mt-1 font-[family-name:var(--font-heading)] text-xl font-bold text-[#0F172A] sm:text-2xl"
-                  >
-                    {activeService.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-[#475569]">
-                    {activeService.subtitle}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveService(null)}
-                  aria-label="Cerrar ventana de servicio"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-[#475569] transition-colors hover:bg-slate-50 hover:text-[#0F172A]"
-                >
-                  <X className="h-4 w-4" strokeWidth={1.75} />
-                </button>
-              </div>
-
-              {/* Modal Body */}
-              <div className="space-y-6 px-6 py-6">
-                <p className="text-sm leading-relaxed text-[#475569] sm:text-base">
-                  {activeService.detailedDescription}
-                </p>
-
-                {/* What it includes */}
-                <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-5">
-                  <h4 className="font-[family-name:var(--font-heading)] text-sm font-bold uppercase tracking-[0.08em] text-[#0F172A]">
-                    ¿Qué incluye la consulta?
-                  </h4>
-                  <ul className="mt-3.5 space-y-2.5">
-                    {activeService.includes.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm text-[#475569]"
-                      >
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#0F52BA]"
-                          strokeWidth={1.75}
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* When to attend */}
-                <div>
-                  <h4 className="font-[family-name:var(--font-heading)] text-sm font-bold uppercase tracking-[0.08em] text-[#0F172A]">
-                    ¿Cuándo acudir?
-                  </h4>
-                  <ul className="mt-3 space-y-2">
-                    {activeService.whenToAttend.map((reason) => (
-                      <li
-                        key={reason}
-                        className="flex items-start gap-2.5 text-sm text-[#475569]"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F52BA]"
-                        />
-                        <span>{reason}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Clinical Note */}
-                <div className="flex items-start gap-3 rounded-xl border border-[#0F52BA]/15 bg-[#F0F6FC] p-4 text-xs leading-relaxed text-[#0F172A] sm:text-sm">
-                  <Info
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#0F52BA]"
-                    strokeWidth={1.75}
-                  />
-                  <p>{activeService.clinicalNote}</p>
-                </div>
-              </div>
-
-              {/* Modal Footer CTA */}
-              <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-slate-200/80 bg-white/95 px-6 py-4 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-end">
-                <button
-                  type="button"
-                  onClick={() => setActiveService(null)}
-                  className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-[#475569] transition-colors hover:bg-slate-50 hover:text-[#0F172A]"
-                >
-                  Cerrar
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleScheduleFromModal(activeService.id)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F52BA] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0B3F91]"
-                >
-                  <span>Agendar este servicio</span>
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Service Detail Card Modal */}
+      <ServiceDetailModal
+        data={activeModalData}
+        onClose={() => setActiveService(null)}
+      />
     </section>
   );
 }

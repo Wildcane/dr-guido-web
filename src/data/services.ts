@@ -7,6 +7,11 @@ export interface MedicalService {
   featured?: boolean;
   subtitle: string;
   detailedDescription: string;
+  duration: string;
+  modality: string;
+  focus: string;
+  footerTitle: string;
+  whatsappMessage: string;
   includes: string[];
   whenToAttend: string[];
   clinicalNote: string;
@@ -23,6 +28,12 @@ export const MEDICAL_SERVICES: MedicalService[] = [
     subtitle: "Valoración clínica integral del paciente adulto",
     detailedDescription:
       "Atención médica especializada orientada al diagnóstico ordenado de síntomas persistentes, control de patologías complejas y coordinación de tratamientos en adultos. Cada consulta integra historia clínica detallada, examen físico completo y un plan terapéutico claro basado en evidencia.",
+    duration: "45 min",
+    modality: "Presencial",
+    focus: "Diagnóstico",
+    footerTitle: "Consulta Integral",
+    whatsappMessage:
+      "Hola, me gustaría agendar una Consulta de Medicina Interna con el Dr. Juan Pablo Guido en Centro Médico Mendell.",
     includes: [
       "Historia clínica completa y revisión de antecedentes personales y familiares",
       "Examen físico integral y evaluación de signos vitales",
@@ -49,6 +60,12 @@ export const MEDICAL_SERVICES: MedicalService[] = [
     subtitle: "Diabetología clínica, control metabólico y nefroprotección",
     detailedDescription:
       "Plan integral para pacientes con diabetes mellitus tipo 2, prediabetes o resistencia a la insulina. Combinamos metas individualizadas de hemoglobina glicosilada (HbA1c), protección renal temprana y terapias modernas con beneficio cardiovascular y renal comprobado.",
+    duration: "45 min",
+    modality: "Presencial",
+    focus: "Metabólico",
+    footerTitle: "Control Especializado",
+    whatsappMessage:
+      "Hola, me gustaría agendar una consulta de Control de Diabetes con el Dr. Juan Pablo Guido en Centro Médico Mendell.",
     includes: [
       "Evaluación de HbA1c, perfil glucémico y automonitoreo capilar",
       "Tamizaje de función renal (TFGe y albuminuria) para detección temprana de daño renal silencioso",
@@ -70,12 +87,18 @@ export const MEDICAL_SERVICES: MedicalService[] = [
     title: "Riesgo Cardiovascular",
     shortDescription:
       "Control de hipertensión, colesterol y salud metabólica.",
-    image: "/images/dr-guido-consulta.jpg",
-    imageClassName: "object-cover object-[50%_18%]",
+    image: "/images/esp-cardiovascular.jpg",
+    imageClassName: "object-cover object-center",
     featured: true,
     subtitle: "Hipertensión arterial, dislipidemia y síndrome metabólico",
     detailedDescription:
       "Evaluación coordinada de los principales factores que impactan la salud del corazón y los vasos sanguíneos. Diseñamos estrategias médicas personalizadas para estabilizar la presión arterial, optimizar el perfil lipídico y proteger órganos blanco a largo plazo.",
+    duration: "45 min",
+    modality: "Presencial",
+    focus: "Cardioprotector",
+    footerTitle: "Evaluación Integral",
+    whatsappMessage:
+      "Hola, me gustaría agendar una evaluación de Riesgo Cardiovascular con el Dr. Juan Pablo Guido en Centro Médico Mendell.",
     includes: [
       "Estratificación formal de riesgo cardiovascular global",
       "Control estructurado de hipertensión arterial y revisión de bitácora domiciliaria",
@@ -102,6 +125,12 @@ export const MEDICAL_SERVICES: MedicalService[] = [
     subtitle: "Medicina preventiva racional según edad y perfil de riesgo",
     detailedDescription:
       "Evaluación preventiva diseñada sin estudios innecesarios, enfocada en identificar de manera oportuna alteraciones metabólicas, renales, hepáticas y cardiovasculares antes de que produzcan síntomas.",
+    duration: "40 min",
+    modality: "Presencial",
+    focus: "Preventivo",
+    footerTitle: "Chequeo Anual",
+    whatsappMessage:
+      "Hola, me gustaría agendar un Chequeo Médico Preventivo con el Dr. Juan Pablo Guido en Centro Médico Mendell.",
     includes: [
       "Evaluación clínica completa y cálculo de indicadores metabólicos",
       "Solicitud racional de perfil bioquímico, lipídico, glucémico y función renal (TFGe)",
@@ -123,11 +152,17 @@ export const MEDICAL_SERVICES: MedicalService[] = [
     title: "Valoración Preoperatoria",
     shortDescription:
       "Evaluación integral de riesgo antes de cirugías.",
-    image: "/images/dr-guido-estetoscopio.jpg",
-    imageClassName: "object-cover object-[22%_20%] scale-110",
+    image: "/images/esp-hipertension.jpg",
+    imageClassName: "object-cover object-center",
     subtitle: "Evaluación de riesgo médico y optimización previa a cirugía",
     detailedDescription:
       "Valoración médica integral para pacientes programados para procedimientos quirúrgicos electivos. Determinamos el riesgo clínico perioperatorio, optimizamos enfermedades crónicas como diabetes o hipertensión y emitimos el informe médico correspondiente para el equipo quirúrgico.",
+    duration: "45 min",
+    modality: "Presencial",
+    focus: "Prequirúrgico",
+    footerTitle: "Informe Médico",
+    whatsappMessage:
+      "Hola, me gustaría agendar una Valoración Preoperatoria con el Dr. Juan Pablo Guido en Centro Médico Mendell.",
     includes: [
       "Evaluación clínica integral y clasificación del riesgo perioperatorio",
       "Revisión de estudios preoperatorios (laboratorios y electrocardiograma según indicación)",

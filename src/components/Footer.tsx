@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ExternalLink, MapPin, MessageSquare, Phone } from "lucide-react";
 import { DOCTOR_DATA } from "@/config/doctorData";
 import { MotionReveal } from "@/components/MotionReveal";
@@ -39,12 +40,12 @@ export function Footer() {
             personalizado.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="#citas"
+            <Link
+              href="/#citas"
               className="inline-flex items-center justify-center rounded-xl bg-[#1D4ED8] px-7 py-3.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1E40AF]"
             >
               Agendar Consulta Ahora
-            </a>
+            </Link>
             <a
               href={DOCTOR_DATA.clinic.whatsappDefaultHref}
               target="_blank"
@@ -127,12 +128,12 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5 text-sm">
                 {DOCTOR_DATA.navLinks.map((link) => (
                   <li key={link.href}>
-                    <a
+                    <Link
                       href={link.href}
                       className="text-slate-300 transition-colors hover:text-white"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

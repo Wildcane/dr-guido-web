@@ -63,11 +63,12 @@ export const DOCTOR_DATA = {
     },
   ],
   navLinks: [
-    { label: "Inicio", href: "#inicio" },
-    { label: "Sobre el Doctor", href: "#sobre-el-doctor" },
-    { label: "Servicios", href: "#servicios" },
-    { label: "Guías Médicas", href: "#guias-medicas" },
-    { label: "Ubicación", href: "#ubicacion" },
+    { label: "Inicio", href: "/" },
+    { label: "Sobre Mí", href: "/sobre-mi" },
+    { label: "Especialidades", href: "/especialidades" },
+    { label: "Biblioteca", href: "/biblioteca" },
+    { label: "Calculadoras", href: "/calculadoras" },
+    { label: "Ubicación", href: "/#ubicacion" },
   ],
   images: {
     hero: "/images/dr-guido-hero.jpg",

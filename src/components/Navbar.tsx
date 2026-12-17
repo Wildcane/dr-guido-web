@@ -1,14 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { DOCTOR_DATA } from "@/config/doctorData";
 
 type NavbarTheme = "hero" | "light" | "dark";
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<NavbarTheme>("hero");
+  const [theme, setTheme] = useState<NavbarTheme>(isHome ? "hero" : "light");
 
   useEffect(() => {
     const updateTheme = () => {
@@ -41,7 +45,7 @@ export function Navbar() {
       window.removeEventListener("scroll", updateTheme);
       window.removeEventListener("resize", updateTheme);
     };
-  }, []);
+  }, [pathname]);
 
   const isLight = theme === "light";
 
@@ -52,16 +56,22 @@ export function Navbar() {
         ? "bg-slate-950/90 backdrop-blur-md border-b border-white/10 py-3.5 text-white shadow-sm"
         : "bg-white/90 backdrop-blur-md border-b border-slate-200/70 py-3.5 text-slate-900 shadow-sm";
 
+  const isActiveRoute = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href.startsWith("/#")) return false;
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
     <header
-      className={`animate-nav-fade-down fixed left-0 top-0 z-50 w-full font-[family-name:var(--font-jakarta)] transition-all duration-300 ${headerClasses}`}
+      className={`${isHome ? "animate-nav-fade-down " : ""}fixed left-0 top-0 z-50 w-full font-[family-name:var(--font-jakarta)] transition-all duration-300 ${headerClasses}`}
     >
       <div className="w-full px-6 sm:px-10 lg:px-14">
         {/* Desktop: 3-Column Grid */}
-        <div className="hidden lg:grid lg:grid-cols-3 lg:items-center">
+        <div className="hidden lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-4">
           {/* Left: Clean Brand Identity */}
           <div className="justify-self-start">
-            <a href="#inicio" className="inline-block focus:outline-none">
+            <Link href="/" className="inline-block focus:outline-none">
               <span
                 className={`block text-base font-medium tracking-tight antialiased transition-colors duration-300 sm:text-lg ${
                   isLight ? "text-slate-900" : "text-white"
@@ -76,47 +86,54 @@ export function Navbar() {
               >
                 {DOCTOR_DATA.specialtyShort}
               </span>
-            </a>
+            </Link>
           </div>
 
           {/* Center: Clean Navigation Links */}
           <nav
             aria-label="Navegación principal"
-            className="flex items-center gap-7 justify-self-center"
+            className="flex items-center gap-5 justify-self-center xl:gap-7"
           >
-            {DOCTOR_DATA.navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`whitespace-nowrap text-sm font-normal transition-colors duration-200 ${
-                  isLight
-                    ? "text-slate-700 hover:text-slate-950"
-                    : "text-white/85 hover:text-white"
-                }`}
-              >
-                {link.label}
-              </a>
-            ))}
+            {DOCTOR_DATA.navLinks.map((link) => {
+              const active = isActiveRoute(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`whitespace-nowrap text-sm transition-colors duration-200 ${
+                    active
+                      ? isLight
+                        ? "font-semibold text-[#2D3633] underline decoration-[#2D3633]/60 underline-offset-4"
+                        : "font-semibold text-white"
+                      : isLight
+                        ? "font-normal text-[#475569] hover:text-[#1E2522]"
+                        : "font-normal text-white/85 hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Right: Dynamic CTA Button */}
           <div className="justify-self-end">
-            <a
-              href="#citas"
+            <Link
+              href="/#citas"
               className={`inline-flex items-center justify-center rounded-full px-6 py-2.5 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 ${
                 isLight
-                  ? "bg-blue-600 text-white shadow-xs hover:bg-blue-700"
-                  : "bg-white text-slate-900 hover:bg-slate-100"
+                  ? "bg-[#2D3633] text-[#FAF6F0] shadow-xs hover:bg-[#1E2522]"
+                  : "bg-white text-[#1E2522] hover:bg-slate-100"
               }`}
             >
               Agendar Cita
-            </a>
+            </Link>
           </div>
         </div>
 
         {/* Mobile / Tablet Header */}
         <div className="flex items-center justify-between lg:hidden">
-          <a href="#inicio" className="text-left focus:outline-none">
+          <Link href="/" className="text-left focus:outline-none">
             <span
               className={`block text-base font-medium tracking-tight antialiased transition-colors duration-300 ${
                 isLight ? "text-slate-900" : "text-white"
@@ -131,19 +148,19 @@ export function Navbar() {
             >
               {DOCTOR_DATA.specialtyShort}
             </span>
-          </a>
+          </Link>
 
           <div className="flex items-center gap-3">
-            <a
-              href="#citas"
+            <Link
+              href="/#citas"
               className={`hidden rounded-full px-5 py-2 text-sm font-medium transition-colors sm:inline-flex ${
                 isLight
-                  ? "bg-blue-600 text-white hover:bg-blue-700"
-                  : "bg-white text-slate-900 hover:bg-slate-100"
+                  ? "bg-[#2D3633] text-[#FAF6F0] hover:bg-[#1E2522]"
+                  : "bg-white text-[#1E2522] hover:bg-slate-100"
               }`}
             >
               Agendar Cita
-            </a>
+            </Link>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -176,24 +193,31 @@ export function Navbar() {
             aria-label="Navegación móvil"
             className="flex flex-col space-y-1"
           >
-            {DOCTOR_DATA.navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950"
-              >
-                {link.label}
-              </a>
-            ))}
+            {DOCTOR_DATA.navLinks.map((link) => {
+              const active = isActiveRoute(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`rounded-lg px-3 py-2.5 text-sm transition-colors ${
+                    active
+                      ? "bg-[#FAF6F0] font-semibold text-[#2D3633]"
+                      : "font-medium text-[#475569] hover:bg-slate-50 hover:text-[#1E2522]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
             <div className="pt-3">
-              <a
-                href="#citas"
+              <Link
+                href="/#citas"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block w-full rounded-full bg-blue-600 px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-blue-700"
+                className="block w-full rounded-full bg-[#2D3633] px-6 py-3 text-center text-sm font-medium text-[#FAF6F0] transition-colors hover:bg-[#1E2522]"
               >
                 Agendar Cita
-              </a>
+              </Link>
             </div>
           </nav>
         </div>

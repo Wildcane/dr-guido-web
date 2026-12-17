@@ -14,9 +14,9 @@ import {
 import { DOCTOR_DATA } from "@/config/doctorData";
 import {
   AccentLineReveal,
-  HeadlineReveal,
   MotionReveal,
 } from "@/components/MotionReveal";
+import { TextAssemble } from "@/components/TextAssemble";
 import { MobileCarouselControls } from "@/components/MobileCarouselControls";
 
 const CARE_VALUES = [
@@ -102,22 +102,30 @@ export function AboutSection() {
         {/* Top 2-Column Editorial Biography & Integrated Institutional Video */}
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Editorial Serif Heading & Human Biography */}
-          <MotionReveal className="lg:col-span-7">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#059669]">
+          <div className="lg:col-span-7">
+            <TextAssemble
+              as="p"
+              variant="slide"
+              className="text-xs font-bold uppercase tracking-[0.2em] text-[#059669]"
+            >
               TRAYECTORIA MÉDICA
-            </p>
+            </TextAssemble>
             <div className="mt-2.5">
               <AccentLineReveal className="h-[3px] w-14 bg-[#059669]" />
             </div>
 
-            <HeadlineReveal className="mt-3">
-              <h2 className="font-serif text-3xl font-semibold leading-[1.15] tracking-normal text-slate-900 sm:text-4xl lg:text-[2.75rem]">
-                Compromiso clínico enfocado en la prevención, el diagnóstico
-                certero y el bienestar a largo plazo.
-              </h2>
-            </HeadlineReveal>
+            <TextAssemble
+              as="h2"
+              variant="headline"
+              text="Compromiso clínico enfocado en la prevención, el diagnóstico certero y el bienestar a largo plazo."
+              className="mt-3 font-serif text-3xl font-semibold leading-[1.15] tracking-normal text-slate-900 sm:text-4xl lg:text-[2.75rem]"
+            />
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600 lg:text-lg">
+            <TextAssemble
+              variant="subtext"
+              delayMs={120}
+              className="mt-6 space-y-4 text-base leading-relaxed text-slate-600 lg:text-lg"
+            >
               <p>
                 El{" "}
                 <strong className="font-semibold text-slate-900">
@@ -143,10 +151,15 @@ export function AboutSection() {
                 guías internacionales vigentes y orientados a preservar la
                 calidad de vida a largo plazo.
               </p>
-            </div>
+            </TextAssemble>
 
             {/* Subtle Editorial Clinical Quote in Lora Serif */}
-            <blockquote className="mt-7 rounded-r-xl border-l-4 border-[#059669] bg-[#ECEAE3]/70 p-5">
+            <TextAssemble
+              as="blockquote"
+              variant="slide"
+              delayMs={180}
+              className="mt-7 rounded-r-xl border-l-4 border-[#059669] bg-[#ECEAE3]/70 p-5"
+            >
               <p className="font-serif text-lg font-medium italic leading-relaxed tracking-normal text-slate-800 lg:text-xl">
                 “Una buena consulta de Medicina Interna no solo busca controlar
                 una cifra de laboratorio, sino acompañar al paciente con
@@ -155,8 +168,8 @@ export function AboutSection() {
               <footer className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
                 {DOCTOR_DATA.fullName} • {DOCTOR_DATA.specialtyTitle}
               </footer>
-            </blockquote>
-          </MotionReveal>
+            </TextAssemble>
+          </div>
 
           {/* Right Column: Integrated Institutional Video Player */}
           <MotionReveal delay={0.12} className="lg:col-span-5">

@@ -247,3 +247,78 @@ h4 {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Smooth GPU page entrance (template.tsx) — ends at transform: none so fixed Navbar is never trapped */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Directional slide + fade for EspecialidadesAccordion pagination */
+@keyframes accordionSlideNext {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes accordionSlidePrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-accordion-next {
+  animation: accordionSlideNext 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-accordion-prev {
+  animation: accordionSlidePrev 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Accessibility: respect prefers-reduced-motion across the entire site */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-page-enter,
+  .animate-accordion-next,
+  .animate-accordion-prev,
+  .animate-hero-photo-settle,
+  .animate-nav-fade-down,
+  .animate-hero-title-rise,
+  .animate-hero-fade-up {
+    animation: none !important;
+  }
+
+  .reveal-pending,
+  .reveal-in,
+  .accent-line-pending,
+  .accent-line-in,
+  .mask-number-pending,
+  .mask-number-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
