@@ -47,13 +47,13 @@ export function Navbar() {
     };
   }, [pathname]);
 
-  const isLight = theme === "light";
+  const isLight = theme !== "dark";
 
   const headerClasses =
     theme === "hero"
-      ? "bg-transparent border-b border-transparent py-6 text-white shadow-none"
+      ? "bg-[#FAF6F0]/45 backdrop-blur-xs border-b border-transparent py-5 text-[#1E2522] shadow-none"
       : theme === "dark"
-        ? "bg-slate-950/90 backdrop-blur-md border-b border-white/10 py-3.5 text-white shadow-sm"
+        ? "bg-[#1E2522]/90 backdrop-blur-md border-b border-white/10 py-3.5 text-white shadow-sm"
         : "bg-white/90 backdrop-blur-md border-b border-slate-200/70 py-3.5 text-slate-900 shadow-sm";
 
   const isActiveRoute = (href: string) => {

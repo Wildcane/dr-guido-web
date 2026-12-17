@@ -98,9 +98,11 @@ export function SeamlessLoopVideo({
         ref={videoARef}
         src={src}
         poster={poster}
+        autoPlay
+        loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         onPlaying={() => setVideoAPlaying(true)}
         onTimeUpdate={() => handleTimeUpdate(0)}
         className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
@@ -112,9 +114,10 @@ export function SeamlessLoopVideo({
       <video
         ref={videoBRef}
         src={src}
+        loop
         muted
         playsInline
-        preload={videoAPlaying ? "auto" : "none"}
+        preload={videoAPlaying ? "metadata" : "none"}
         onTimeUpdate={() => handleTimeUpdate(1)}
         className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
           activeSlot === 1 ? "z-[2] opacity-100" : "z-[1] opacity-0"
